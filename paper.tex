@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Epi}{Epi}
+\DeclareMathOperator{\Inj}{Inj}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\nl}{\trianglelefteq}
+\hypersetup{pdftitle={Finite groups with compatible normal series are compatible},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite groups with compatible normal series are compatible\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+10 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+Two finite groups are compatible if both are quotients of one finite group by isomorphic normal subgroups. We prove the sufficient direction of Ding and Verret's normal-series conjecture, simultaneously for any finite list of groups. The construction lifts a given witness through arbitrary extensions by isomorphic kernels. A redundant free presentation identifies two subgroups together with both of their marked kernels. A characteristic finite-index subgroup then makes the identification descend to a finite witness. This settles the compatibility of Ding and Verret's Example 6.30 and, with their necessity theorem, characterizes compatibility for groups with no abelian composition factors. For the converse problem we prove an obstruction using homomorphism counts modulo a prime. It excludes all witnesses to Kourovka Problem 20.21 whose Sylow \(2\)-subgroups have class at most two and exponent at most four.
+
+\section{Compatibility and extension lifting}
+If two finite groups have isomorphic normal subgroups and isomorphic quotients, their fiber product over the common quotient maps onto both with isomorphic kernels. At the next layer of a normal series, the two quotient groups may already differ. Separate pullbacks over a witness for those quotients can have different kernels. The question is how to lift the witness while preserving a kernel isomorphism. The compatibility problem arose from the local actions on in-neighbours and out-neighbours in finite arc-transitive digraphs \cite{gglv,dvnew}.
+
+A \emph{witness} for a finite list \(H_1,\ldots,H_m\), \(m\ge2\), consists of a finite group \(W\) and epimorphisms \(f_i:W\to H_i\) whose kernels are mutually isomorphic as abstract groups. The list is then \emph{compatible}. Normal series for the \(E_i\) are \emph{compatible} if they have the form
+\[
+  1=E_{i,0}\le E_{i,1}\le\cdots\le E_{i,s}=E_i,\qquad E_{i,j}\nl E_i,
+\]
+and, for each \(j\), the groups \(E_{i,j}/E_{i,j-1}\) are mutually isomorphic. All terms are normal in the whole group.
+
+\begin{theorem}\label{th:main}
+Every finite list of finite groups with compatible normal series has a single finite witness.
+\end{theorem}
+
+For two groups this proves the sufficient implication of Ding and Verret's Conjecture 1.1 \cite{dvnew}. Their Corollary 6.23 gives sufficiency under additional conditions comparing the induced automorphisms on the factors. Theorem~\ref{th:main} requires only isomorphisms of the abstract factors. Their necessary-condition theorem \cite[Theorem 5.6]{dvnec} gives the converse when all composition factors are nonabelian. The general converse remains open.
+
+\begin{theorem}[Lifting a witness]\label{th:lift}
+Suppose \(f_i:W\to H_i\) form a witness, and let \(e_i:E_i\to H_i\) be finite group extensions with mutually isomorphic kernels \(A_i\). There is a finite group \(\widetilde W\), a surjection \(\lambda:\widetilde W\to W\), and a witness \(\widetilde f_i:\widetilde W\to E_i\) such that
+\[
+             e_i\widetilde f_i=f_i\lambda\quad(1\le i\le m).
+\]
+The kernel of \(\lambda\) can be chosen to be a subdirect product of copies of \(A_1\).
+\end{theorem}
+
+The main point is that the isomorphisms between the kernels of the new maps need only exist on the respective subgroups. Requiring them to extend to an automorphism of \(\widetilde W\) would force the new quotients themselves to be isomorphic. We construct the subgroup isomorphisms before taking a finite quotient.
+
+\section{Two marked kernels in a free group}
+We recall a stabilization fact about free presentations. A Nielsen move can permute the entries of a generating tuple, invert one, or multiply one entry by another entry or its inverse. Each operation comes from an automorphism of the free group on the entries. Connectivity results for generating tuples also appear in the product replacement literature \cite{pak}.
+
+\begin{lemma}\label{lem:nielsen}
+Let \(X\) be a finite group and let \(\ell=\lfloor\log_2|X|\rfloor\). For \(d\ge2\ell\), any two epimorphisms from a free group of rank \(d\) onto \(X\) differ by precomposition with an automorphism. In particular, given isomorphic targets and a prescribed isomorphism between them, that specific isomorphism lifts between two free presentations of common rank \(d\).
+\end{lemma}
+\begin{proof}
+Fix an ordered generating list \(u_1,\ldots,u_a\) of \(X\) with \(a\le\ell\). Such a list is obtained by increasing a generated subgroup strictly at each step, which at least doubles its order. Given any generating \(d\)-tuple, first choose from it a generating sublist of length \(b\le\ell\) in the same way. Move that sublist to the front and clear each remaining entry by multiplying it by a word in the first \(b\) entries. There are at least \(a\) free positions. In those positions write \(u_1,\ldots,u_a\) by multiplying by words in the old generating sublist. Clear the old entries using words in the new list, and permute back to the fixed tuple \((u_1,\ldots,u_a,1,\ldots,1)\). Each single-letter multiplication used a different tuple position. Reversing these operations connects the two presentations. To lift a prescribed isomorphism first use it to identify the targets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:lift}]
+Put \(N_i=\ker f_i\), and fix abstract models \(N\cong N_i\) and \(A\cong A_i\). Form the finite simultaneous pullback
+\[
+ U=\{(w,x_1,\ldots,x_m)\in W\times\textstyle\prod_i E_i:
+                 f_i(w)=e_i(x_i)\text{ for every }i\}.
+\]
+It maps onto \(W\) and onto each \(E_i\). More precisely, it maps onto each pairwise pullback \(W\times_{H_i} E_i\): after choosing \(w,x_i\), lift each \(f_j(w)\) independently to \(E_j\).
+
+Choose a free group \(F\) of finite rank \(t\) mapping onto \(U\). Increase \(t\) by adjoining generators with image one until
+\[
+              1+|H_1|(t-1)\ \ge\ 2\lfloor\log_2(|N|\,|A|)\rfloor.
+\]
+Write \(B=\ker(F\to W)\), \(S_i=\ker(F\to H_i)\) and \(L_i=\ker(F\to E_i)\). The two coordinates give an epimorphism
+\begin{equation}
+       \theta_i:S_i\longrightarrow N_i\times A_i.
+       \label{eq:theta}
+\end{equation}
+Indeed any \(n\in N_i\) and \(a\in A_i\) form the pair \((n,a)\) in \(W\times_{H_i}E_i\), which lifts all the way to \(F\); that lift lies in \(S_i\). Within \(S_i\), the kernels of the first and second coordinates of \(\theta_i\) are \(B\) and \(L_i\), respectively.
+
+By the Schreier index formula each \(S_i\) is free of rank \(1+|H_i|(t-1)\). These ranks coincide because all \(N_i\) have the same order. One can see the formula from the coset graph of a rose with \(t\) loops: an index-\(h\) subgroup gives \(h\) vertices and \(ht\) edges, hence a free basis of \(ht-h+1\) loops off a spanning tree. Apply Lemma~\ref{lem:nielsen} to \eqref{eq:theta} and to the prescribed coordinatewise isomorphisms \(N_1\times A_1\to N_i\times A_i\). The resulting isomorphisms \(\psi_i:S_1\to S_i\) satisfy
+\begin{equation}
+                 \psi_i(B)=B,\qquad \psi_i(L_1)=L_i .
+                 \label{eq:two}
+\end{equation}
+
+There is still a common infinite group \(B\) in \eqref{eq:two}. Within that group take
+\[
+               D=\bigcap_{\rho\in\Epi(B,A)}\ker\rho .
+\]
+The group \(B\) has index \(|W|\) in \(F\) and is finitely generated. Only finitely many \(\rho\) occur. Each map \(B\to A_i\) obtained by restricting \(F\to E_i\) is onto by \eqref{eq:theta}. Thus \(D\subseteq B\cap L_i\) for each \(i\), and \(B/D\) embeds as a subdirect product of copies of \(A\). Since \(D\) is characteristic in \(B\), it is normal in \(F\), and each \(\psi_i\) carries \(D\) to itself. The finite group \(F/D\) maps onto \(W\) and all \(E_i\). The kernels of its maps to \(E_i\) are precisely \(L_i/D\), and \eqref{eq:two} supplies their isomorphisms. The two maps to \(H_i\) agree by the definition of \(U\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Induct on the number of layers of the normal series. The trivial groups have the trivial witness. For a positive number of layers, quotient each \(E_i\) by the first term \(E_{i,1}\). The images of all subsequent terms still form compatible normal series. Lift their common witness by Theorem~\ref{th:lift}, using \(A_i=E_{i,1}\). This adds the bottom layer with its original group extension.
+\end{proof}
+
+\section{Finite witnesses and consequences}
+The lift is effective starting from multiplication tables. For instance take \(t\) at least \(2\), \(\lceil\log_2 |U|\rceil\), and \(2\lceil\log_2(|N|\,|A|)\rceil+1\). A generating tuple, coset transversals and Schreier bases can all be obtained by finite searches. Put \(b=1+|W|(t-1)\). The number of epimorphisms from \(B\) to \(A\) is at most \(|A|^b\), so the witness above satisfies
+\[
+                |\widetilde W|\le |W|\,|A|^{\,|A|^b}.
+\]
+Each composition factor of \(B/D\) is a composition factor of \(A\). To see this, project the subdirect product successively onto longer lists of coordinates. At each new coordinate the kernel embeds as a normal subgroup of \(A\), since the projection onto that coordinate is onto. In particular the construction stays within a class specified by allowed composition factors if the tower begins in that class.
+
+When \(A\) is abelian of exponent \(e\), we may instead use the characteristic subgroup \(D=[B,B]B^e\), where \(B^e\) is generated by \(e\)-th powers. Every \(B\to A_i\) kills this subgroup, and \(B/D\cong C_e^b\). The resulting witness has order \(|W|e^b\). The following small lift verifies all parts of the construction with nonsplit extensions.
+
+Take \(W=C_4\times C_2=\langle x,y\rangle\). Map it onto \(H_1=C_4\) by \(x\mapsto1,y\mapsto0\), and onto \(H_2=C_2^2\) by reducing the \(x\)-coordinate modulo two. The two kernels have order two. Take \(E_1=C_8\to C_4\) and \(E_2=Q_8\to Q_8/\{\pm1\}=C_2^2\), where \(Q_8=\{\pm1,\pm i,\pm j,\pm ij\}\). Lift the two free generators to \(1,0\) additively in \(C_8\) and to \(i,j\) in \(Q_8\). Their fourth and second powers, respectively, supply independently the two central kernel generators above the identity of \(W\). Thus the simultaneous pullback is generated. Here \(t=2\), the \(S_i\) have rank five, \(b=9\), and the witness has order \(8\cdot 2^9=4096\).
+
+The companion computation constructs that group as the parity-of-edges cover of the two-generator Cayley graph of \(W\). An element is its endpoint in \(W\) together with the parity of traversals of each of the sixteen edges. A closed path is trivial in this cover exactly when its class vanishes in the graph's first homology over \(\FF_2\), giving \(D=[B,B]B^2\). The program checks both epimorphisms on all \(8192\) generator edges. It changes the five Schreier generators on each side to match the two marked coordinates, then checks the resulting isomorphism on every element of both kernels of order \(512\).
+
+\begin{corollary}\label{cor:applications}
+Ding and Verret's two groups in Example 6.30 of \cite{dvnew} are compatible. For groups with no abelian composition factors, two groups are compatible exactly when they admit compatible normal series. All supersolvable groups of a given finite order have one common witness.
+\end{corollary}
+\begin{proof}
+In Example 6.30 the bottom normal factors are both \(C_7^{24}\), the middle factors are \(A_5^6\), and the top factors are \(A_5\). In one middle action an \(A_5\)-factor is fixed and in the other the six factors are permuted transitively. This obstructs the automorphism condition of \cite[Corollary 6.23]{dvnew}. The ordered factors suffice by Theorem~\ref{th:main}. The second assertion combines this theorem with \cite[Theorem 5.6]{dvnec}.
+
+A finite supersolvable group admits a series of subgroups normal in the whole group with cyclic prime-order factors. These primes may be arranged in decreasing order from the bottom. If two successive primes appear as \(p,q\) with \(p<q\), the section between the two outside terms has order \(pq\). Its Sylow \(q\)-subgroup is unique: its number divides \(p\) and is one modulo \(q\). This characteristic subgroup of the section lifts to a normal term in the full group. Replacing the middle term interchanges the two primes. Sorting the series in each group now gives the same list for every group of the given order. There are finitely many isomorphism types, so the simultaneous form of Theorem~\ref{th:main} applies.
+\end{proof}
+
+\section{Distinguishing an elementary direct factor modulo a prime}
+The pair \(C_{12},A_4\) lacks compatible normal series. Its compatibility is Verret's question recorded by Conder as Kourovka Problem 20.21 \cite{kour}. We give a necessary condition for a witness using a counting argument of a different kind. The fixed-point reduction below is a group version of the modular homomorphism-count argument used for graphs by Faben and Jerrum \cite{fj}. The restriction on the test groups is essential to our application.
+
+Let \(p,r\) be distinct primes, let \(C_p\) be cyclic of order \(p\), and let \(\mathcal C_p\) consist of finite \(p\)-groups generated by elements of order dividing \(p\). Write \(J(X)\) for the subgroup of \(X\) generated by all such elements. For \(D\in\mathcal C_p\) every homomorphism \(D\to X\) has image in \(J(X)\).
+
+\begin{theorem}\label{th:period}
+For any finite \(p\)-group \(X\) and integers \(a,b\ge0\), the congruences
+\[
+ |\Hom(D,X\times C_p^a)|\equiv|\Hom(D,X\times C_p^b)|\pmod r
+          \qquad\text{for every }D\in\mathcal C_p
+\]
+hold if and only if \(a\equiv b\pmod{\ord_r(p)}\), where \(\ord_r(p)\) is the multiplicative order of \(p\) modulo \(r\).
+\end{theorem}
+\begin{proof}
+The number of homomorphisms \(D\to C_p\) is a power of \(p\); taking products proves sufficiency. Write \(f=\ord_r(p)\). Necessity is automatic if \(f=1\), so take \(f>1\).
+
+Say that two targets have the same counts if they satisfy the displayed congruences for all test groups with the direct factors already incorporated. If \(Y\in\mathcal C_p\) has an automorphism \(\sigma\) of order \(r\), postcomposition partitions \(\Hom(D,Y)\) into \(r\)-orbits and fixed maps. The latter land in the fixed subgroup \(C_Y(\sigma)\), hence in \(J(C_Y(\sigma))\). Replacing \(Y\) by this smaller group preserves all counts. Starting from \(J(X)\), iterate until reaching a group \(Y\) with \(r\nmid|\Aut Y|\). Each reduction remains valid after appending a fixed elementary direct factor, since \(J(U\times C_p^a)=J(U)\times C_p^a\).
+
+Two targets \(Y_1,Y_2\in\mathcal C_p\) whose automorphism groups have order prime to \(r\) and whose counts agree are isomorphic. Indeed, for \(D\in\mathcal C_p\),
+\[
+       |\Hom(D,Y_i)|=\sum_{M\nl D}|\Inj(D/M,Y_i)|.
+\]
+Every quotient \(D/M\) still belongs to \(\mathcal C_p\). Inducting on \(|D|\) shows that injection counts agree modulo \(r\). For \(D=Y_1\) the self-injection count is \(|\Aut Y_1|\), so an injection \(Y_1\to Y_2\) exists. Interchanging the two groups gives equality of orders and an isomorphism.
+
+Split \(Y=Z\times C_p^u\) with \(Z\) admitting no \(C_p\) direct factor. The central elements of \(Z\) of order dividing \(p\) form a subgroup \(T\) contained in the Frattini subgroup \(\Phi(Z)\). Indeed, a central element \(z\) of order \(p\) outside \(\Phi(Z)\) is missed by a maximal subgroup, which has index \(p\) and splits off \(\langle z\rangle\). For \(V=C_p^v\), every automorphism of \(Z\times V\) has diagonal maps \(\alpha:Z\to Z,\delta:V\to V\) and off-diagonal maps \(V\to T,\ Z\to V\); the first off-diagonal image is central because \(V\) is central. Modulo \(\Phi(Z)\times1\) the resulting map is block triangular. An endomorphism of a finite \(p\)-group is surjective exactly when it is surjective modulo its Frattini subgroup, by the maximal subgroup criterion. Hence \(\alpha\) and \(\delta\) must be automorphisms; conversely all these choices yield automorphisms. In particular
+\[
+  |\Aut(Z\times V)|=|\Aut Z|\,|\GL_v(\FF_p)|\,|\Hom(V,T)|\,|\Hom(Z,V)|.
+\]
+The last two factors are powers of \(p\). The order of \(\GL_v(\FF_p)\) is divisible by \(r\) exactly when \(v\ge f\), by its product formula. Thus \(r\nmid|\Aut Z|\) and \(u<f\).
+
+In \(Y\times C_p^a\), reduce each block of \(f\) elementary factors by an order-\(r\) automorphism with zero fixed space: use multiplication by an element of order \(r\) in \(\FF_{p^f}^\times\). The terminal target is \(Z\times C_p^{(u+a)\bmod f}\). Its automorphism group has order prime to \(r\), and it belongs to \(\mathcal C_p\) since direct factors of \(Y\) do. Applying the same reduction with \(b\) leaves a group of different order unless \(a\equiv b\pmod f\). The injection argument distinguishes their counts.
+\end{proof}
+
+\section{An obstruction for the cyclic and alternating groups of order twelve}
+\begin{theorem}\label{th:obstruct}
+Suppose \(G\) is a finite compatibility witness for \(C_{12},A_4\), let \(P\) be a Sylow \(2\)-subgroup, and write \(\chi:P\to C_4\) for the restriction of the cyclic quotient map to its Sylow \(2\)-image. There exists a \(3\)-power order element \(\tau\in N_G(P)\) mapping to a three-cycle in \(A_4\). For any such \(\tau\), put \(R=C_P(\tau)\). The map \(\chi|_R\) is onto, and no central involution in \(R\) maps to the element of order two in \(C_4\). In particular \(P\) cannot have both class at most two and exponent at most four.
+\end{theorem}
+\begin{proof}
+Let \(K,L\) be the kernels of the maps onto \(C_{12},A_4\), respectively. Then \(K'=K\cap P\) and \(L'=L\cap P\) are Sylow \(2\)-subgroups of isomorphic groups and are isomorphic. The map \(P\to A_4\) has image the normal Klein four-group \(V\) and kernel \(L'\). If \(H\) is the preimage of \(V\) in \(G\), then \(P\) is Sylow in \(H\) and \(H\nl G\). Conjugacy of Sylow subgroups in \(H\) gives \(G=H N_G(P)\). Accordingly a Sylow \(3\)-subgroup of \(N_G(P)\) maps onto \(G/H\cong C_3\); take \(\tau\) with nonidentity image.
+
+The three-cycle permutes the three nonidentity elements of \(V\) cyclically. Thus \(R=C_{L'}(\tau)\). The action on \(P/K'=C_4\) is trivial, since the original quotient is abelian. Each fiber of \(\chi\) has \(2\)-power cardinality and is \(\tau\)-stable. Nontrivial orbits have cardinalities divisible by three, so each fiber contains a fixed point. Hence \(R/S=C_4\), where \(S=C_{K'}(\tau)\). For any finite \(2\)-group \(D\), count fixed maps under postcomposition by \(\tau\) on the two equal-size sets \(\Hom(D,K')\) and \(\Hom(D,L')\). This gives
+\[
+                      |\Hom(D,S)|\equiv|\Hom(D,R)|\pmod3 .
+\]
+If a central involution \(z\) had \(\chi(z)\) of order two, the inverse image in \(R\) of \(\langle\chi(z)\rangle\) would be \(S\times\langle z\rangle\). Every map from an involution-generated \(D\) into \(R\) lands in that subgroup. The displayed congruence would identify the counts of \(S\) and \(S\times C_2\) on \(\mathcal C_2\), contrary to Theorem~\ref{th:period} with \(\ord_3(2)=2\).
+
+Finally suppose \(R\) has class at most two and exponent at most four. Commutators are central, and the fourth-power formula \((xy)^4=x^4y^4[y,x]^6\) shows their orders divide two. Therefore every square is central. If \(x\in R\) maps to a generator of \(C_4\), then \(x^2\) is precisely the excluded central involution. The stated condition on \(P\) passes to its subgroup \(R\).
+\end{proof}
+
+Cyclic test groups alone need not detect this obstruction. Let \(S\) be dihedral of order eight and put \(R=S\times C_4\). The counts for cyclic sources of orders \(1,2,4\) are \(1,6,8\) for \(S\), and \(1,12,32\) for \(R\). They agree modulo three. Higher cyclic \(2\)-powers give the same counts as order four. For \(D=S\times C_2\), the counts are \(136\) and \(1088\), which differ modulo three. In \(S\), the identity and the central involution each admit \(6^2\) choices of the first two generators when assigned to the last generator. Each of the four reflections admits \(4^2\) choices. Assigning an image of order dividing two to each of the three generators of \(D\) gives eight homomorphisms into the extra cyclic factor.
+
+Loo's preprint \cite{loo} excludes witnesses in which \(K\cap L\) is central in the whole group. Theorem~\ref{th:obstruct} instead tests central involutions in the particular coprime fixed subgroup \(R\). Kourovka Problem 20.21 for arbitrary finite witnesses, and the necessary implication of the normal-series conjecture for arbitrary finite groups, remain open.
+
+\section*{Acknowledgment}
+Zirun Nie set the research question for this project as one of finding a substantive solution to an independently proposed mathematical problem. Astra, the GPT-6-family assistant in OpenAI Codex, located the compatibility conjecture, developed the free-group lift and the modular obstruction, prepared the manuscript, and implemented and ran the finite verification.
+
+\begin{thebibliography}{9}
+\bibitem{dvnec} Z. Ding and G. Verret, \href{https://arxiv.org/abs/2501.08529}{Some necessary conditions for compatibility of groups}, \emph{J. Group Theory} 29 (2026), no.~2, \href{https://doi.org/10.1515/jgth-2025-0013}{doi:10.1515/jgth-2025-0013}.
+\bibitem{dvnew} Z. Ding and G. Verret, \href{https://arxiv.org/abs/2509.17330}{Some new compatible groups}, \emph{J. Algebra} 696 (2026), 168--213, \href{https://doi.org/10.1016/j.jalgebra.2026.02.016}{doi:10.1016/j.jalgebra.2026.02.016}.
+\bibitem{fj} J. Faben and M. Jerrum, \href{https://doi.org/10.4086/toc.2015.v011a002}{The complexity of parity graph homomorphism: an initial investigation}, \emph{Theory Comput.} 11 (2015), 35--57.
+\bibitem{gglv} M. Giudici, S. P. Glasby, C. H. Li and G. Verret, \href{https://arxiv.org/abs/1610.06222}{Arc-transitive digraphs with quasiprimitive local actions}, \emph{J. Pure Appl. Algebra} 223 (2019), 1217--1226.
+\bibitem{kour} E. I. Khukhro and V. D. Mazurov (eds.), \href{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/21tkt.pdf}{The Kourovka Notebook: Unsolved Problems in Group Theory}, 21st ed. (2026), Problem 20.21.
+\bibitem{loo} L. Loo, \href{https://github.com/seekerPrice/verret-kourovka-2021-stage1}{A partial impossibility for Kourovka problem 20.21}, preprint and computational companion (2026).
+\bibitem{pak} I. Pak, \href{https://www.math.ucla.edu/~pak/papers/what9.pdf}{What do we know about the product replacement algorithm?}, in \emph{Groups and Computation III}, Ohio State Univ. Math. Res. Inst. Publ. 8, \href{https://doi.org/10.1515/9783110872743.301}{de Gruyter (2001)}.
+\end{thebibliography}
+\end{document}
+

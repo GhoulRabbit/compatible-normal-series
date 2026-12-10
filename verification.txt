@@ -1,0 +1,7 @@
+Exact nonsplit example: C8 -> C4 and Q8 -> C2 x C2.
+Simultaneous pullback image: 32 elements. Common witness: 4096 elements.
+Verified both quotient maps on all generator edges: 8192 transitions.
+Matched subgroups of order 1024 on 5120 labelled Cayley edges.
+Kernel isomorphism checked on all 512 elements; common subgroup preserved.
+Cyclic probes agree modulo 3 for D8 and D8 x C4.
+The source D8 x C2 gives 136 and 1088 homomorphisms, distinct modulo 3.
