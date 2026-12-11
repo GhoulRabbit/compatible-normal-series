@@ -1,0 +1,50 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+CoverDecode.lean  SHA-256 a9290d2d072e2e5ca075f0be169f1303b383beb3373586bc4a7c22addc54c9f5
+  FiniteCover.Frame.edge_rule [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.gauge [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.project [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.pair_lift [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.onto [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.kernel_test [Classical.choice, Quot.sound, propext]
+CoverFactor.lean  SHA-256 f6e4d6a69ab781ae6531095240ce13bb89f798391572ac2edad55a30713c8237
+  FiniteCover.down_onto [Classical.choice, Quot.sound, propext]
+  FiniteCover.quotientFactor [Classical.choice, Quot.sound, propext]
+  FiniteCover.transfer [Classical.choice, Quot.sound, propext]
+CoverKernel.lean  SHA-256 2c67aa3907559ba82d2c0ea40695a5719a65efd5b916d181d660b2483414b719
+  FiniteCover.Frame.pull_color [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.change_at [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.kernel_iff [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.kernelEquiv [Classical.choice, Quot.sound, propext]
+CoverLift.lean  SHA-256 43af9fd7ce6669f52a52714b7a5c94445b1e87485d5f60c85724d559a55d3d08
+  FiniteCover.lift_fixed [Classical.choice, Quot.sound, propext]
+  FiniteCover.universal [Classical.choice, Quot.sound, propext]
+  FiniteCover.compatible_extension [Classical.choice, Quot.sound, propext]
+CoverMarked.lean  SHA-256 534ba5b09c726f2509f5fa4d06f3ca43d95f9a6bcf3e2596db2e9d34228eb680
+  FiniteCover.Frame.restrict_onto [Classical.choice, Quot.sound, propext]
+  FiniteCover.Frame.marked [Classical.choice, Quot.sound, propext]
+CoverPath.lean  SHA-256 6caaab6f1487a72b63358efa5c684744973a6c0c7b28f4d07f4bd93e93787e78
+  FiniteCover.Reachable.concat [Quot.sound, propext]
+  FiniteCover.Cover.right_cancel [Quot.sound, propext]
+  FiniteCover.Cover.exists_left_inv [Classical.choice, Quot.sound, propext]
+  FiniteCover.Cover.endpoint_onto [Quot.sound, propext]
+CoverRelabel.lean  SHA-256 3e985d8608d671ea5d5cb16aa204d89995e3d6553816e87f70c98433d21b82b5
+  FiniteCover.Relabel.transport [Quot.sound, propext]
+  FiniteCover.Relabel.reverse_act [Quot.sound, propext]
+  FiniteCover.Relabel.act_reverse [Quot.sound, propext]
+  FiniteCover.Relabel.act_mul [Quot.sound, propext]
+CoverSeries.lean  SHA-256 5ec2f0bf5b7d065267104a6f032061223a94a96f27027b021b5cce6562391ba7
+  FiniteCover.compatible_normal_series [Classical.choice, Quot.sound, propext]
+CoverSubdirect.lean  SHA-256 5a7905aa481156b04e5c96d8ead325da0284226879d223f938a6496a26146707
+  FiniteCover.Cover.loop_onto [Classical.choice, Quot.sound, propext]
+  FiniteCover.Cover.loop_separates [Classical.choice, Quot.sound, propext]
+  FiniteCover.Cover.subdirect [Classical.choice, Quot.sound, propext]
+CoverVertex.lean  SHA-256 53cdaa9ca9f69c8a3434b82fe6d4a369b28db0b6a5bda98a510e46e3baa6637a
+  FiniteCover.Section.card [Classical.choice, Quot.sound, propext]
+  FiniteCover.Bridge.choose [Classical.choice, Quot.sound, propext]
+
+10 local modules passed.
+Exit status 0.
