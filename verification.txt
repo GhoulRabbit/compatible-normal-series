@@ -1,3 +1,5 @@
+Python 3.12.14
+
 Exact nonsplit example: C8 -> C4 and Q8 -> C2 x C2.
 Simultaneous pullback image: 32 elements. Common witness: 4096 elements.
 Verified both quotient maps on all generator edges: 8192 transitions.
@@ -5,3 +7,24 @@ Matched subgroups of order 1024 on 5120 labelled Cayley edges.
 Kernel isomorphism checked on all 512 elements; common subgroup preserved.
 Cyclic probes agree modulo 3 for D8 and D8 x C4.
 The source D8 x C2 gives 136 and 1088 homomorphisms, distinct modulo 3.
+p=2. All five quotient maps on 4096 pairs. All five kernels C4 x C2.
+{'prime': 3, 'source_order': 2187, 'generator_edges': 8748, 'quotient_equalities': 43740, 'kernel_orders': [81, 81, 81, 81, 81]}
+{'prime': 5, 'source_order': 78125, 'generator_edges': 312500, 'quotient_equalities': 1562500, 'kernel_orders': [625, 625, 625, 625, 625]}
+Staircase kernels checked on 32 partitions including the full p-power torsion counts.
+
+Order 16 groups 14 kernels 19 final word tests 0 remaining 0
+  associativity triples 7168 character edges 1216
+  {'central_involution_separates': 15, 'cyclic_index_four_kernels': 19, 'cyclic_source_separates': 4, 'groups_with_C4_quotient': 7}
+Order 32 groups 51 kernels 97 final word tests 0 remaining 0
+  associativity triples 138240 character edges 15520
+  {'central_involution_separates': 68, 'cyclic_index_four_kernels': 97, 'cyclic_source_separates': 29, 'groups_with_C4_quotient': 27}
+Order 64 groups 267 kernels 653 final word tests 1 remaining 0
+  associativity triples 3244032 character edges 250752
+  {'central_involution_separates': 419, 'cyclic_index_four_kernels': 653, 'cyclic_source_separates': 233, 'groups_with_C4_quotient': 132, 'survivors': 1}
+Order 128 groups 2328 kernels 6023 final word tests 12 remaining 0
+  associativity triples 108838912 character edges 5396608
+  {'central_involution_separates': 3370, 'cyclic_index_four_kernels': 6023, 'cyclic_source_separates': 2576, 'groups_with_C4_quotient': 949, 'survivors': 12, 'two_cyclic_factors_separate': 65}
+Order 256 groups 56092 kernels 90291 final word tests 204 remaining 0
+  associativity triples 5744099328 character edges 184915968
+  {'central_cyclic_times_dihedral_separates': 67, 'central_involution_separates': 46855, 'cyclic_index_four_kernels': 90291, 'cyclic_source_separates': 41443, 'dihedral_source_separates': 4, 'groups_with_C4_quotient': 10956, 'survivors': 204, 'three_cyclic_factors_separate': 8, 'two_cyclic_factors_separate': 1710}
+Kernels tested 97083

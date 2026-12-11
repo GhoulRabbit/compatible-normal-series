@@ -1,8 +1,16 @@
 # Finite groups with compatible normal series are compatible
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 10 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 12 December 2026 · [Original preprint, 10 December 2026](https://github.com/GhoulRabbit/compatible-normal-series/tree/1040ec9efcbebc232367c152b5d94f0dbd427670)
 
 [Read the paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/compatible-normal-series/) · [TeX source](paper.tex)
+
+## Version 2
+
+For a family of finite groups with matching normal factors, one finite group surjects onto each member with mutually isomorphic kernels. The construction uses only finite paths, matches any prescribed isomorphism of the previous kernels and gives a profinite version for inverse sequences. The minimum order for the entire abelian family of order N is the product of p^(n(n+1)/2) over the exact prime powers p^n in N. For all groups of order p^3 the minimum is 64 at p = 2 and p^7 at odd primes. A fixed-group obstruction and 97,083 kernel tests show that every possible witness for C12 and A4 has order divisible by 24,576.
+
+The new finite proof of Ding and Verret’s Conjecture 1.1 in the sufficient direction starts with a graph on the previous witness. A path records its endpoint and the products of its edge colours. Matching the colours lifts a prescribed kernel isomorphism. Section 2 also proves the conclusion for inverse sequences of finite groups.
+
+第二版用有限路径直接构造共同见证，并保留事先指定的核同构。主定理的 Lean 证明从实际正规子群列出发。全文另求出同阶全部阿贝尔群的最小共同见证阶，以及全部 p³ 阶群的最小共同见证阶。对 Kourovka 20.21，若 C₁₂ 和 A₄ 有共同见证，则 24576 整除其阶。一般必要性和这对群的兼容性仍是开放问题。
 
 ## Do compatible normal series imply that finite groups are quotients of one finite group by isomorphic normal subgroups?
 
@@ -22,10 +30,18 @@ Ding and Verret's Corollary 6.23 requires additional automorphism conditions and
 
 ## Verification
 
-A standalone exact computation constructs the 4096-element witness for nonsplit extensions C8 and Q8, verifies the two quotient maps on all 8192 generator transitions and the kernel identification using all 5120 Schreier edges. A nonabelian test group distinguishes targets that agree on all cyclic probes modulo three. The general theorems have written proofs. Independent peer review and Lean certification are pending. [Verification code](verify.py) · [Recorded output](verification.txt).
+Lean 4.19.0 verifies the finite path construction, the subdirect kernel, prescribed lifts and the full sufficient implication for arbitrary nonempty families. All 10 modules passed a clean rebuild with warnings as errors. The audit covers 32 declarations. The inverse-limit corollary, the free presentation, the minima and the modular obstruction are proved in the paper.
 
-PDF SHA-256 `d6fbbf51e88d207db5fb737f9bc47defbc0bb2bb9bde47d7e6b2c9fecd80fd20`.
+[Lean sources](lean/) · [Normal-series proof](lean/CoverSeries.lean) · [Lean audit](lean/verification.txt)
+
+The companion checks the nonsplit 4096-element example, all five quotients for p = 2, 3, 5 and the modular probes. The catalogue test reads pinned SmallGrp data, checks the presentations and tests every cyclic index-four kernel of the groups of orders 16 through 256 that are powers of two. Both the unrestricted converse and Kourovka Problem 20.21 remain open.
+
+Run `python verify.py` for the explicit examples. Run `python catalogue.py --download` once for the catalogue check. This fetches 26 data files at the pinned SmallGrp revision, validates their SHA-256 digests and stores them under `smallgrp-data/`. Later runs can use `python catalogue.py` offline. Both scripts use only the Python standard library. Leave assertions enabled.
+
+[Examples](verify.py) · [Catalogue code](catalogue.py) · [Reproduction log](verification.txt)
+
+PDF SHA-256 `7c14fb3efe674f58afce4cb11d41ccb0a3893b3d5ff95a0b0e9de04bf4efb20f`
 
 ## Citation
 
-Zirun Nie. Finite groups with compatible normal series are compatible. Preprint, version 1.0, 10 December 2026. https://ghoulrabbit.github.io/compatible-normal-series/
+Zirun Nie. Finite groups with compatible normal series are compatible. Preprint, version 2, 12 December 2026. https://ghoulrabbit.github.io/compatible-normal-series/

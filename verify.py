@@ -4,6 +4,9 @@ Records the parity of each oriented edge traversed on the Cayley graph of
 C4 x C2.  An edge with the opposite orientation contributes to the same bit.
 All computations use Python integers and the standard library.
 """
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled")
+
 from collections import Counter, deque
 from functools import lru_cache
 
@@ -186,3 +189,124 @@ if __name__ == "__main__":
     print("Cyclic probes agree modulo 3 for D8 and D8 x C4.")
     print("The source D8 x C2 gives", small, "and", large, "homomorphisms, distinct modulo 3.")
 
+
+from itertools import product
+
+
+def check_odd(p):
+    a, b, c, z = (p**3, p**2, p, p)
+    identity = (0, 0, 0, 0)
+    generators = tuple(tuple(int(j == i) for j in range(4)) for i in range(4))
+
+    def mul(x, y):
+        i, j, k, l = x
+        h, m, n, t = y
+        return (i+h) % a, (j+m) % b, (k+n) % c, (l+t+i*m) % z
+
+    def projections(x):
+        i, j, k, l = x
+        return (i,), (j, i % p), (i % p, j % p, k), (i % p, j % p, l), ((j+p*l) % b, i % p)
+
+    def target_mul(index, x, y):
+        if index == 0:
+            return ((x[0]+y[0]) % a,)
+        if index == 1:
+            return (x[0]+y[0]) % b, (x[1]+y[1]) % p
+        if index == 2:
+            return tuple((s+t) % p for s,t in zip(x,y))
+        if index == 3:
+            return (x[0]+y[0]) % p,(x[1]+y[1]) % p,(x[2]+y[2]+x[0]*y[1]) % p
+        return (x[0]+(1+p*x[1])*y[0]) % b,(x[1]+y[1]) % p
+
+    kernels = [set() for _ in range(5)]
+    images = [set() for _ in range(5)]
+    identities = projections(identity)
+    gen_images = [projections(g) for g in generators]
+    for x in product(range(a),range(b),range(c),range(z)):
+        fx = projections(x)
+        for index, value in enumerate(fx):
+            images[index].add(value)
+            if value == identities[index]:
+                kernels[index].add(x)
+        for g,fg in zip(generators,gen_images):
+            fnext = projections(mul(x,g))
+            for index in range(5):
+                assert fnext[index] == target_mul(index,fx[index],fg[index])
+    ap,bp = (p,0,0,0),(0,p,0,0)
+    _,bg,cg,zg = generators
+    generator_lists = [(bg,cg,zg),(ap,cg,zg),(ap,bp,zg),(ap,bp,cg),(ap,(0,p,0,p-1),cg)]
+    for kernel,image,basis in zip(kernels,images,generator_lists):
+        assert len(kernel)==p**4 and len(image)==p**3
+        assert all(mul(s,t)==mul(t,s) for s in basis for t in basis)
+        subgroup={identity}
+        for g,order in zip(basis,[p**2,p,p]):
+            power=identity
+            span=set()
+            for _ in range(order):
+                span.update(mul(v,power) for v in subgroup)
+                power=mul(power,g)
+            assert power==identity and len(span)==len(subgroup)*order
+            subgroup=span
+        assert subgroup==kernel
+    return dict(prime=p,source_order=p**7,generator_edges=4*p**7,
+                quotient_equalities=20*p**7,kernel_orders=[len(k) for k in kernels])
+
+def check_two():
+    """The even-prime witness, including exact kernel types."""
+    points = list(product(range(4), range(8), range(2)))
+    def mul(x,y):
+        i,j,k=x
+        a,b,c=y
+        return ((i+(-1)**j*a)%4,(j+b)%8,(k+c)%2)
+    def projection(x):
+        i,j,k=x
+        return (j, (j%4,k), (i%2,j%2,k), (i,j%2), ((i+2*(j//2))%4,j%2))
+    def output_mul(f,g):
+        def twisted(x,y,d):
+            return ((x[0]+(-1)**x[1]*y[0]+d*x[1]*y[1])%4, (x[1]+y[1])%2)
+        return ((f[0]+g[0])%8, ((f[1][0]+g[1][0])%4,(f[1][1]+g[1][1])%2),
+                tuple((a+b)%2 for a,b in zip(f[2],g[2])),
+                twisted(f[3],g[3],0), twisted(f[4],g[4],2))
+    for x,y in product(points,repeat=2):
+        assert projection(mul(x,y))==output_mul(projection(x),projection(y))
+    identity = (0,0,0)
+    for j in range(5):
+        assert len({projection(x)[j] for x in points})==8
+        ker=[x for x in points if projection(x)[j]==projection(identity)[j]]
+        assert len(ker)==8 and all(mul(x,y)==mul(y,x) for x,y in product(ker,repeat=2))
+        assert sum(mul(x,x)==identity for x in ker)==4
+    print("p=2. All five quotient maps on 4096 pairs. All five kernels C4 x C2.")
+
+
+def check_staircase():
+    """Check all partitions of small prime powers by enumerating fibres."""
+    def partitions(n,top):
+        if not n:
+            yield ()
+        for d in range(1,min(n,top)+1):
+            for tail in partitions(n-d,d):
+                yield (d,)+tail
+    checked=0
+    for p,n in [(2,1),(2,2),(2,3),(2,4),(2,5),(3,1),(3,2),(3,3),(3,4),(5,3)]:
+        mod=[p**i for i in range(1,n+1)]
+        for partition in partitions(n,n):
+            blocks=[]
+            start=0
+            for length in partition:
+                blocks.append((range(start,start+length),p**length,start+length-1))
+                start+=length
+            def in_kernel(x):
+                return all(sum(x[i]*p**(end-i) for i in seq)%q==0 for seq,q,end in blocks)
+            ker=[x for x in product(*map(range,mod)) if in_kernel(x)]
+            for r in range(n+1):
+                count=sum(all(a*p**r%m==0 for a,m in zip(x,mod)) for x in ker)
+                assert count==p**sum(min(r,i) for i in range(n))
+            checked+=1
+    print("Staircase kernels checked on",checked,"partitions including the full p-power torsion counts.")
+
+
+if __name__ == "__main__":
+    check_two()
+    for p in (3,5):
+        print(check_odd(p))
+    check_staircase()
