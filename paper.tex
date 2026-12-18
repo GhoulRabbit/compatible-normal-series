@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,needspace,booktabs,fontspec,unicode-math}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
 \displaywidowpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -25,13 +19,19 @@
 \newcommand{\FF}{\mathbb F}
 \newcommand{\nl}{\trianglelefteq}
 \hypersetup{pdftitle={Finite groups with compatible normal series are compatible},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Finite groups with compatible\\normal series are compatible\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-Version 2, 12 December 2026\quad (first posted 10 December 2026)
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite groups with compatible\\ normal series are compatible\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 12 December 2026\quad (first posted 10 December 2026)
 \end{center}
-
 \noindent\textbf{Abstract.}
 We prove the sufficient direction of Ding and Verret's compatible-normal-series conjecture. For any family of finite groups with matching normal factors, we construct a finite group surjecting onto each member through maps whose kernels are mutually isomorphic. Our proof constructs a finite path cover depending only on an old witness and a model extension kernel. A prescribed isomorphism of the old kernels lifts, giving a profinite version for inverse sequences. We determine the minimum witness order for all abelian groups of each order and for all groups of order \(p^3\). For the converse problem a modular counting argument, a fixed-subgroup obstruction and a finite computation show that any witness for \(C_{12},A_4\) has order divisible by \(24576\). The finite lifting and normal-series theorems are verified in Lean.
 
