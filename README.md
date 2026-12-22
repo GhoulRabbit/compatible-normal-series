@@ -12,7 +12,9 @@ The new finite proof of Ding and Verret’s Conjecture 1.1 in the sufficient dir
 
 第二版用有限路径直接构造共同见证，并保留事先指定的核同构。主定理的 Lean 证明从实际正规子群列出发。全文另求出同阶全部阿贝尔群的最小共同见证阶，以及全部 p³ 阶群的最小共同见证阶。对 Kourovka 20.21，若 C₁₂ 和 A₄ 有共同见证，则 24576 整除其阶。一般必要性和这对群的兼容性仍是开放问题。
 
-## Do compatible normal series imply that finite groups are quotients of one finite group by isomorphic normal subgroups?
+## Compatible normal series and common finite group extensions
+
+Do compatible normal series imply that finite groups are quotients of one finite group by isomorphic normal subgroups?
 
 The sufficient implication of Ding and Verret's Conjecture 1.1 holds for all finite groups. A whole finite list with the same ordered normal-series factors has one finite witness with mutually isomorphic kernels. No condition on the actions on the factors or the splitting of the extensions is required.
 
@@ -20,7 +22,9 @@ The extension-lifting theorem resolves Example 6.30 in Ding and Verret's Journal
 
 A modular homomorphism-count theorem detects the multiplicity of a cyclic order-p direct factor modulo the order of p in the units modulo a different prime r. For Kourovka Problem 20.21 this excludes every witness for C12 and A4 whose Sylow 2-subgroup has class at most two and exponent at most four. General necessity and the full Kourovka question remain open.
 
-## 有限群有因子依次同构的正规列，就一定是同一个有限群模掉同构正规子群所得的商群吗？
+## 相容正规列与有限群的共同扩张
+
+有限群有因子依次同构的正规列，就一定是同一个有限群模掉同构正规子群所得的商群吗？
 
 Ding 和 Verret 猜想，两个有限群兼容恰好等价于存在因子逐层同构的正规列。本文证明整个充分性方向，并对任意有限多个群同时构造共同见证。原论文例 6.30 的两个群由此确定兼容。结合前人已证的必要性，还得到所有无阿贝尔合成因子的有限群的充要判准。对于 Kourovka 问题 20.21，另证明幂零类至多二、指数至多四的 Sylow 2 子群无法产生见证。该原题的一般情形仍开放。
 
@@ -41,6 +45,10 @@ Run `python verify.py` for the explicit examples. Run `python catalogue.py --dow
 [Examples](verify.py) · [Catalogue code](catalogue.py) · [Reproduction log](verification.txt)
 
 PDF SHA-256 `86e894743f4ef6585479fa4f2dd4cc67eae13f42fcc05ad156be45ccc12deeb3`
+
+## Acknowledgment
+
+I asked for a solution to a published research problem. Astra, an AI assistant from OpenAI, located the compatibility conjecture, developed the constructions, lower bounds and finite path argument, and wrote and checked the manuscript, computations and Lean proofs. The model belonged to the GPT-6 family.
 
 ## Citation
 
