@@ -40,7 +40,7 @@ Run `python verify.py` for the explicit examples. Run `python catalogue.py --dow
 
 [Examples](verify.py) · [Catalogue code](catalogue.py) · [Reproduction log](verification.txt)
 
-PDF SHA-256 `38cd0426783c9a7609f49359e7ee72d07ae87fb21211aa1d5a93b8a5dc394cff`
+PDF SHA-256 `86e894743f4ef6585479fa4f2dd4cc67eae13f42fcc05ad156be45ccc12deeb3`
 
 ## Citation
 

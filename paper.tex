@@ -64,7 +64,7 @@ The main point is that the isomorphisms between the kernels of the new maps need
 
 Section~\ref{sec:cover} gives the finite proof. Section~\ref{sec:free} keeps a smaller free presentation for effective bounds. Section~\ref{sec:minimum} asks for the smallest possible witness. The last two mathematical sections test the reverse implication on the first cyclic versus alternating example.
 
-\section{A finite cover that works for all the extensions}\label{sec:cover}
+\section{A common finite cover of the extensions}\label{sec:cover}
 For a group \(W\) and a model kernel \(A\), there is a single finite group
 \(U(W,A)\) over \(W\) that works before any of the maps \(f_i,e_i\) have
 been chosen. The construction uses a labeled graph. It leaves us free to
@@ -84,7 +84,7 @@ any isomorphism \(k:\ker f_1\to\ker f_2\) lifts to an isomorphism
 \(\psi:\ker q_1\to\ker q_2\) satisfying \(\lambda\psi=k\lambda\) there.
 \end{theorem}
 
-\subsection{Recording paths}
+\subsection{Path encoding}
 Draw an edge \((v,w,a)\) from \(v\) to \(w\) for every \(v,w\in W\) and
 \(a\in A\). Loops are included. A coloring \(c\) gives a permutation
 \(c_{v,w}\) of the set \(A\) for every ordered pair of vertices. Thus the
@@ -113,7 +113,7 @@ coordinates separate the records. For any one coloring and any prescribed
 value in \(A\), one of the loops at \(1\) has precisely that value. This
 proves subdirectness.
 
-\subsection{Reading a given extension}
+\subsection{Recovery of a prescribed extension}
 Fix an isomorphism \(\iota:A\to\ker e\) and a set section \(r:H\to E\)
 with \(r(1)=1\). Put \(p(v)=r(f(v))\). There is a distinguished coloring
 \(c\) given by
@@ -290,7 +290,7 @@ A common Sylow \(p\)-subgroup \(P\) of any witness maps onto Sylow \(p\)-subgrou
 \]
 Here \(T(P)\subseteq S\) supplies the first inequality. Multiplying gives the divisor \(\prod_i |T^i(Q)|\) of \(|P|\), since these are \(p\)-powers. For \(Q=A\) abelian and \(E=C_p^n\), the iterates of \(Q\) are \(p^i A\), with total logarithmic order \(\sum_j\sum_{i\ge0}\max(\lambda_j-i,0)\). This proves the claimed lower bounds, using a cyclic \(Q\) for the whole abelian family.
 
-\paragraph{One staircase and a common kernel.}
+\paragraph{The staircase group and a common kernel.}
 Ding and Verret \cite[Example~6.7]{dvnew} use the staircase group below for
 the cyclic and elementary abelian pair. We need its minimality among all
 witnesses, and a simultaneous choice of kernels for every partition.
@@ -543,7 +543,7 @@ It follows that \(2^{13}\mid |P|\). The cyclic quotient also gives
 The \href{https://github.com/GhoulRabbit/compatible-normal-series/tree/v2/lean}{Lean 4.19.0 development} proves the finite path construction of Section~\ref{sec:cover}. The declarations \texttt{universal} and \texttt{Frame.marked} give the universal cover, the fiber-product surjections, subdirectness and the prescribed kernel lifts. The declaration \texttt{compatible\_normal\_series} starts with actual normal subgroups and the specified factor isomorphisms. The \href{https://github.com/GhoulRabbit/compatible-normal-series/blob/v2/lean/verification.txt}{audit} covers 32 declarations in ten modules. The profinite consequence, alternative presentation, minimum orders and modular obstructions are proved on paper. The \href{https://github.com/GhoulRabbit/compatible-normal-series/blob/v2/verification.txt}{finite checks} include the explicit example in Section~\ref{sec:free}, the five quotient maps at \(p=2,3,5\) and the catalogue computation in Proposition~\ref{prop:order}.
 
 \section*{Acknowledgment}
-Zirun Nie set the research question for this project as one of finding a substantive solution to an independently proposed mathematical problem. Astra, the GPT-6-family assistant in OpenAI Codex, located the compatibility conjecture, developed the free-group lift and the modular obstruction, prepared the manuscript, and implemented and ran the finite verification. For this revision Astra developed the finite path proof, the minimum-order results and the strengthened obstruction, wrote and checked the Lean proofs and prepared the reproducibility files.
+I set the research question for this project as one of finding a substantive solution to an independently proposed mathematical problem. Astra, an AI assistant from OpenAI, located the compatibility conjecture, developed the free-group lift and the modular obstruction, prepared the manuscript, and implemented and ran the finite verification. For this revision Astra developed the finite path proof, the minimum-order results and the strengthened obstruction, wrote and checked the Lean proofs and prepared the reproducibility files. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \bibitem{cameron} P. J. Cameron, D. A. Craven, H. R. Dorbidi, S. Harper and B. Sambale, \href{https://doi.org/10.1016/j.jalgebra.2024.06.038}{Minimal cover groups}, \emph{J. Algebra} 660 (2024), 345--372.
